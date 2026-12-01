@@ -1,3 +1,5 @@
+package cr.ac.ucenfotec.bl.entities;
+
 public class Tecnico {
 
     // Atributos
@@ -11,10 +13,16 @@ public class Tecnico {
     // Constructor
     public Tecnico(int idTecnico, String nombre,
                    String especialidad, String numeroLicencia) {
+
+        if (idTecnico <= 0) {
+            throw new IllegalArgumentException(
+                    "El ID del técnico debe ser mayor a cero.");
+        }
+
         this.idTecnico = idTecnico;
-        this.nombre = nombre;
-        this.especialidad = especialidad;
-        this.numeroLicencia = numeroLicencia;
+        setNombre(nombre);
+        setEspecialidad(especialidad);
+        setNumeroLicencia(numeroLicencia);
         this.activo = true;
     }
 
@@ -41,14 +49,32 @@ public class Tecnico {
 
     // Setters
     public void setNombre(String nombre) {
+
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException(
+                    "El nombre del técnico no puede estar vacío.");
+        }
+
         this.nombre = nombre;
     }
 
     public void setEspecialidad(String especialidad) {
+
+        if (especialidad == null || especialidad.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La especialidad no puede estar vacía.");
+        }
+
         this.especialidad = especialidad;
     }
 
     public void setNumeroLicencia(String numeroLicencia) {
+
+        if (numeroLicencia == null || numeroLicencia.isBlank()) {
+            throw new IllegalArgumentException(
+                    "El número de licencia no puede estar vacío.");
+        }
+
         this.numeroLicencia = numeroLicencia;
     }
 
